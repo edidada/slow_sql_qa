@@ -1,0 +1,20 @@
+{
+  "id": "q06",
+  "slug": "full-table-scan",
+  "question": "Why does my query do a full table scan?",
+  "question_zh": "为什么我的查询会走全表扫描？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1cx4y1Z7qB",
+    "title": "【MySQL性能优化】42 全表扫描",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1cx4y1Z7qB",
+    "desc": "访问类型ALL表示全表扫描，这是一种I/O密集型的操作，通常意味着存在性能问题。",
+    "duration_seconds": 202,
+    "pubdate": 1689422400,
+    "views": 1501,
+    "likes": 23
+  }
+}

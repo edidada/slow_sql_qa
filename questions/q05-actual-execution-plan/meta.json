@@ -1,0 +1,20 @@
+{
+  "id": "q05",
+  "slug": "actual-execution-plan",
+  "question": "What is the actual execution plan and how do I get it?",
+  "question_zh": "什么是实际执行计划，如何获取？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1N14y167ZM",
+    "title": "【MySQL性能优化】47 实际执行计划",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1N14y167ZM",
+    "desc": "MySQL 8.0.18增加了一个新的命令：EXPLAIN ANALYZE。该语句可以获取优化器的预期执行计划和实际执行计划之间的差异。",
+    "duration_seconds": 601,
+    "pubdate": 1690718400,
+    "views": 1366,
+    "likes": 30
+  }
+}

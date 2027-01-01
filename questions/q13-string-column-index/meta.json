@@ -1,0 +1,20 @@
+{
+  "id": "q13",
+  "slug": "string-column-index",
+  "question": "How should I create an index on a string (character type) column?",
+  "question_zh": "字符类型字段应该怎么创建索引？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1US4y1n7dg",
+    "title": "SQL面试题：字符类型字段怎么创建索引？",
+    "collection": "合集·SQL编程思想",
+    "url": "https://www.bilibili.com/video/BV1US4y1n7dg",
+    "desc": "前缀索引只针对字符串的前面一部分字符创建索引，可以节约存储空间，同时不会对查询性能产生明显的影响。不过，前缀索引无法利用覆盖索引优化技术，无法实现唯一性。",
+    "duration_seconds": 799,
+    "pubdate": 1657018800,
+    "views": 7493,
+    "likes": 197
+  }
+}

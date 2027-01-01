@@ -1,0 +1,20 @@
+{
+  "id": "q09",
+  "slug": "avoid-select-star",
+  "question": "Why should I avoid SELECT *?",
+  "question_zh": "为什么不要用 SELECT * 查询数据？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1Cx4y1X7Uh",
+    "title": "【MySQL性能优化】48 避免使用SELECT *",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1Cx4y1X7Uh",
+    "desc": "我们应该避免使用 SELECT * FROM t。",
+    "duration_seconds": 201,
+    "pubdate": 1690804800,
+    "views": 1562,
+    "likes": 21
+  }
+}

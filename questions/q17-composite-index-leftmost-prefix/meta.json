@@ -1,0 +1,20 @@
+{
+  "id": "q17",
+  "slug": "composite-index-leftmost-prefix",
+  "question": "What is the leftmost prefix rule of a composite index?",
+  "question_zh": "什么是索引的最左匹配原则？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV18g411Q7vy",
+    "title": "SQL面试题：什么是索引的最左匹配原则",
+    "collection": "合集·SQL编程思想",
+    "url": "https://www.bilibili.com/video/BV18g411Q7vy",
+    "desc": "索引的最左匹配原则可以帮助我们决定如何创建索引，如何优化SQL查询。",
+    "duration_seconds": 862,
+    "pubdate": 1655636418,
+    "views": 15733,
+    "likes": 375
+  }
+}

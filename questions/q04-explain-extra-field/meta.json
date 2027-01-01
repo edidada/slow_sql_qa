@@ -1,0 +1,20 @@
+{
+  "id": "q04",
+  "slug": "explain-extra-field",
+  "question": "What do the values in the EXPLAIN Extra column mean?",
+  "question_zh": "EXPLAIN 的 Extra 列常见值是什么意思？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1Z8411U7kM",
+    "title": "【MySQL性能优化】43 执行计划Extra字段",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1Z8411U7kM",
+    "desc": "MySQL执行计划输出中的Extra字段通常会显示更多的信息，可以帮助我们发现性能问题的所在。",
+    "duration_seconds": 402,
+    "pubdate": 1689595200,
+    "views": 1428,
+    "likes": 26
+  }
+}

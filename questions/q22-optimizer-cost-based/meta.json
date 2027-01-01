@@ -1,0 +1,20 @@
+{
+  "id": "q22",
+  "slug": "optimizer-cost-based",
+  "question": "How does MySQL's cost-based optimizer choose an execution plan?",
+  "question_zh": "MySQL 基于成本的优化器是如何选择执行计划的？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV17V4y1y7P2",
+    "title": "【MySQL性能优化】31 基于成本的优化",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV17V4y1y7P2",
+    "desc": "MySQL优化器采用基于成本的优化方式，计算的成本主要包括I/O成本和CPU成本，每个步骤的成本由内置的“成本常量”进行估计。",
+    "duration_seconds": 938,
+    "pubdate": 1687694400,
+    "views": 1614,
+    "likes": 29
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "q18",
+  "slug": "covering-index",
+  "question": "What is a covering index and why is it useful?",
+  "question_zh": "什么是覆盖索引，为什么它很有用？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1vV4y1U7iq",
+    "title": "【MySQL性能优化】21 覆盖索引",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1vV4y1U7iq",
+    "desc": "查询语句通过索引访问就可以返回所需的结果，不需要访问表中的数据（回表），此时我们把这个索引称为覆盖索引（Covering Index）。",
+    "duration_seconds": 283,
+    "pubdate": 1685884029,
+    "views": 1794,
+    "likes": 31
+  }
+}

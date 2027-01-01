@@ -1,0 +1,20 @@
+{
+  "id": "q23",
+  "slug": "optimizer-limitations",
+  "question": "What are the limitations of the MySQL optimizer and how do I work around them?",
+  "question_zh": "优化器有哪些局限性，如何应对？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1ih4y177mb",
+    "title": "【MySQL性能优化】35 优化器的局限性",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1ih4y177mb",
+    "desc": "MySQL优化器目前仍然存在一些局限性，某些情况下的实现并不是最优方案。我们需要了解这些限制，并通过改写查询或者采用其他方法优化性能。",
+    "duration_seconds": 445,
+    "pubdate": 1688478909,
+    "views": 1376,
+    "likes": 22
+  }
+}

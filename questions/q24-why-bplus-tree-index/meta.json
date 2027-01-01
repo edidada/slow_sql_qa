@@ -1,0 +1,20 @@
+{
+  "id": "q24",
+  "slug": "why-bplus-tree-index",
+  "question": "Why does MySQL use B+ tree indexes instead of other data structures?",
+  "question_zh": "为什么 MySQL 索引使用 B+ 树？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1F541197Dr",
+    "title": "SQL案例分析：数据库索引为什么是B+树？",
+    "collection": "合集·SQL编程思想",
+    "url": "https://www.bilibili.com/video/BV1F541197Dr",
+    "desc": "数据库的性能优化的首要目标就是减少磁盘的访问，B+树、B*树可以减少磁盘访问的次数，优化查询性能。数据库具体实现分为两种：聚集索引加非聚集索引，以及堆表索引。",
+    "duration_seconds": 1526,
+    "pubdate": 1653649200,
+    "views": 6843,
+    "likes": 234
+  }
+}

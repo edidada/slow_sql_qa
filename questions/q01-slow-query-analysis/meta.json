@@ -1,0 +1,20 @@
+{
+  "id": "q01",
+  "slug": "slow-query-analysis",
+  "question": "How do I analyze slow queries in MySQL?",
+  "question_zh": "如何分析 MySQL 中的慢查询？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1rP411e773",
+    "title": "【MySQL性能优化】36 慢查询分析",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1rP411e773",
+    "desc": "MySQL慢查询最常见的原因就是访问了太多数据，可能是过多的数据行，也可能是过多的字段。",
+    "duration_seconds": 490,
+    "pubdate": 1688651287,
+    "views": 1746,
+    "likes": 41
+  }
+}

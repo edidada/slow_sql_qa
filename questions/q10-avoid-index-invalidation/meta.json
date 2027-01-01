@@ -1,0 +1,20 @@
+{
+  "id": "q10",
+  "slug": "avoid-index-invalidation",
+  "question": "What makes an index unusable (index invalidation) and how do I avoid it?",
+  "question_zh": "哪些情况会导致索引失效，如何避免？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV18V411G7vQ",
+    "title": "【MySQL性能优化】50 避免索引失效",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV18V411G7vQ",
+    "desc": "即使创建了合适的索引，如果SQL语句写的有问题，数据库也不会使用索引。",
+    "duration_seconds": 324,
+    "pubdate": 1691150400,
+    "views": 1497,
+    "likes": 32
+  }
+}

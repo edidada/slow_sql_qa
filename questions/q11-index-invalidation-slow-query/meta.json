@@ -1,0 +1,20 @@
+{
+  "id": "q11",
+  "slug": "index-invalidation-slow-query",
+  "question": "Case study: how do I optimize a slow query caused by index invalidation?",
+  "question_zh": "案例分析：索引失效导致的慢查询如何优化？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1kgnFzMEe2",
+    "title": "SQL面试题：索引失效导致的慢查询优化",
+    "collection": "合集·SQL编程思想",
+    "url": "https://www.bilibili.com/video/BV1kgnFzMEe2",
+    "desc": "一个索引失效导致的SQL慢查询优化思路。",
+    "duration_seconds": 299,
+    "pubdate": 1758542400,
+    "views": 1860,
+    "likes": 62
+  }
+}

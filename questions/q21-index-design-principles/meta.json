@@ -1,0 +1,20 @@
+{
+  "id": "q21",
+  "slug": "index-design-principles",
+  "question": "What are the principles of good index design?",
+  "question_zh": "索引设计原则有哪些？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1iu411a7sJ",
+    "title": "【MySQL性能优化】25 索引设计原则",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1iu411a7sJ",
+    "desc": "MySQL索引设计的一般原则。",
+    "duration_seconds": 396,
+    "pubdate": 1687092044,
+    "views": 1670,
+    "likes": 40
+  }
+}

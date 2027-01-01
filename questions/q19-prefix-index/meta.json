@@ -1,0 +1,20 @@
+{
+  "id": "q19",
+  "slug": "prefix-index",
+  "question": "When and how should I use a prefix index?",
+  "question_zh": "什么时候用前缀索引，怎么用？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1sh411F7F2",
+    "title": "【MySQL性能优化】17 前缀索引",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1sh411F7F2",
+    "desc": "MySQL前缀索引（Prefix Index）是指基于字段的前一部分内容创建的索引。前缀索引的设计关键在于保证足够的选择性，同时又不能太长，以便节约存储。",
+    "duration_seconds": 317,
+    "pubdate": 1684849063,
+    "views": 2798,
+    "likes": 47
+  }
+}

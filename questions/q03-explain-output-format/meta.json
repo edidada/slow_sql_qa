@@ -1,0 +1,20 @@
+{
+  "id": "q03",
+  "slug": "explain-output-format",
+  "question": "What EXPLAIN output formats exist and how do I read them?",
+  "question_zh": "EXPLAIN 有哪些输出格式，分别怎么看？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV19V4y147ee",
+    "title": "【MySQL性能优化】45 EXPLAIN输出格式",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV19V4y147ee",
+    "desc": "EXPLAIN语句支持使用FORMAT选项指定不同的输出格式。",
+    "duration_seconds": 197,
+    "pubdate": 1689940800,
+    "views": 1278,
+    "likes": 35
+  }
+}

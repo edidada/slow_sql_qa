@@ -1,0 +1,20 @@
+{
+  "id": "q15",
+  "slug": "optimize-count",
+  "question": "How do I optimize COUNT queries?",
+  "question_zh": "如何优化 COUNT 查询？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1Xj411r7Ah",
+    "title": "【MySQL性能优化】52 优化COUNT查询",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1Xj411r7Ah",
+    "desc": "COUNT()函数通常需要扫描大量的数据行，比较难以优化。MySQL可以使用索引覆盖扫描优化，但效果有限。",
+    "duration_seconds": 290,
+    "pubdate": 1691321443,
+    "views": 2688,
+    "likes": 47
+  }
+}

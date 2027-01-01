@@ -1,0 +1,20 @@
+{
+  "id": "q02",
+  "slug": "get-execution-plan",
+  "question": "How do I obtain an execution plan with EXPLAIN?",
+  "question_zh": "如何用 EXPLAIN 获取执行计划？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1rh4y1E7Fr",
+    "title": "【MySQL性能优化】37 获取执行计划",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1rh4y1E7Fr",
+    "desc": "MySQL提供了EXPLAIN语句，用于获取SQL语句的执行计划。",
+    "duration_seconds": 305,
+    "pubdate": 1688785750,
+    "views": 1286,
+    "likes": 14
+  }
+}

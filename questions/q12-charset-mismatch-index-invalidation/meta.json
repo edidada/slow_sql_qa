@@ -1,0 +1,20 @@
+{
+  "id": "q12",
+  "slug": "charset-mismatch-index-invalidation",
+  "question": "Why does a character set mismatch make an index unusable?",
+  "question_zh": "为什么字符集不一致会导致索引失效？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1wW4y1S74g",
+    "title": "SQL案例分析：字符集不一致导致索引失效",
+    "collection": "合集·SQL编程思想",
+    "url": "https://www.bilibili.com/video/BV1wW4y1S74g",
+    "desc": "字符集不一致导致的索引失效。",
+    "duration_seconds": 777,
+    "pubdate": 1657191600,
+    "views": 3357,
+    "likes": 105
+  }
+}

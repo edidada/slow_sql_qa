@@ -1,0 +1,20 @@
+{
+  "id": "q07",
+  "slug": "index-range-lookup",
+  "question": "How does MySQL use an index for range lookups?",
+  "question_zh": "MySQL 如何利用索引做范围查找？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1wk4y1N7Fo",
+    "title": "【MySQL性能优化】39 索引范围查找",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1wk4y1N7Fo",
+    "desc": "ref、ref_or_null以及range表示通过范围查找所有匹配的索引项，然后根据需要再访问表中的数据。通常意味着使用了非唯一索引或者唯一索引的前面部分字段进行数据访问。",
+    "duration_seconds": 423,
+    "pubdate": 1689081891,
+    "views": 1548,
+    "likes": 19
+  }
+}

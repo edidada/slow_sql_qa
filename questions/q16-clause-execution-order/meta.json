@@ -1,0 +1,20 @@
+{
+  "id": "q16",
+  "slug": "clause-execution-order",
+  "question": "Why does SQL clause execution order matter for writing efficient queries?",
+  "question_zh": "SQL 子句的执行顺序为什么影响查询写法？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1o14y1B7Mc",
+    "title": "【MySQL性能优化】53 SQL子句执行顺序",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1o14y1B7Mc",
+    "desc": "SQL子句的逻辑执行顺序和语法编写顺序不同。",
+    "duration_seconds": 559,
+    "pubdate": 1691409600,
+    "views": 2222,
+    "likes": 64
+  }
+}

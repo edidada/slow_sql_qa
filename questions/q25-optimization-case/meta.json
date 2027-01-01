@@ -1,0 +1,20 @@
+{
+  "id": "q25",
+  "slug": "optimization-case",
+  "question": "Walk through a SQL optimization case from symptom to fix.",
+  "question_zh": "SQL 优化案例：从定位到改写怎么做？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV19P411r7yb",
+    "title": "SQL面试题：一个优化案例",
+    "collection": "合集·SQL编程思想",
+    "url": "https://www.bilibili.com/video/BV19P411r7yb",
+    "desc": "一个SQL优化案例，涉及索引失效、覆盖索引优化等。",
+    "duration_seconds": 678,
+    "pubdate": 1690286400,
+    "views": 9866,
+    "likes": 264
+  }
+}

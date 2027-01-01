@@ -1,0 +1,20 @@
+{
+  "id": "q08",
+  "slug": "index-merge",
+  "question": "What is index merge and when does it hurt performance?",
+  "question_zh": "什么是索引合并（index merge），什么时候会拖慢查询？",
+  "source": {
+    "platform": "bilibili",
+    "uploader": "_不剪发的Tony老师_",
+    "uploader_mid": 473901592,
+    "bvid": "BV1gz4y177jz",
+    "title": "【MySQL性能优化】40 索引合并",
+    "collection": "合集·MySQL性能优化",
+    "url": "https://www.bilibili.com/video/BV1gz4y177jz",
+    "desc": "index_merge表示索引合并，当查询通过多个索引range访问方式返回数据时，MySQL可以先对这些索引扫描结果合并成一个，然后通过这个索引获取表中的数据。",
+    "duration_seconds": 161,
+    "pubdate": 1689168818,
+    "views": 1419,
+    "likes": 20
+  }
+}
