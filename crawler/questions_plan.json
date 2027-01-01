@@ -1,0 +1,252 @@
+[
+  {
+    "id": "q01",
+    "slug": "slow-query-analysis",
+    "question": "How do I analyze slow queries in MySQL?",
+    "question_zh": "如何分析 MySQL 中的慢查询？",
+    "bvid": "BV1rP411e773",
+    "video_title": "【MySQL性能优化】36 慢查询分析",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- The most common reason for a slow query is **accessing too much data**: too many rows, or too many columns.\n- Turn on the slow query log (`slow_query_log = ON`, tune `long_query_time`, consider `log_queries_not_using_indexes`) and rank statements by **total time = calls x average latency** (`mysqldumpslow`, `pt-query-digest`).\n- For each candidate run `EXPLAIN` (or `EXPLAIN ANALYZE`): compare `rows` examined with rows actually returned, check `type` (`ALL`, `index`, `range`, `ref`), `key`, `key_len`, `Extra`.\n- Typical fixes: add or fix a composite index, make the query **covering** to avoid going back to the clustered index, select only the columns needed, add `LIMIT`, and rewrite predicates so they are sargable.\n- Also check data types, statistics freshness (`ANALYZE TABLE`) and whether an implicit conversion or function on an indexed column blocks index usage."
+  },
+  {
+    "id": "q02",
+    "slug": "get-execution-plan",
+    "question": "How do I obtain an execution plan with EXPLAIN?",
+    "question_zh": "如何用 EXPLAIN 获取执行计划？",
+    "bvid": "BV1rh4y1E7Fr",
+    "video_title": "【MySQL性能优化】37 获取执行计划",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- Prefix the statement with `EXPLAIN` (`EXPLAIN SELECT ...`, also works for `UPDATE` / `DELETE` / `INSERT ... SELECT`).\n- Main columns: `id`, `select_type`, `table`, `partitions`, `type`, `possible_keys`, `key`, `key_len`, `ref`, `rows`, `filtered`, `Extra`.\n- `possible_keys` lists candidates, `key` is the one actually chosen, `key_len` tells how many bytes / key parts are used, `rows` x `filtered` estimates the rows produced.\n- Plan output formats: traditional table, `EXPLAIN FORMAT=JSON`, `EXPLAIN FORMAT=TREE` (8.0.16+), and `EXPLAIN ANALYZE` for the real run.\n- `EXPLAIN FOR CONNECTION <id>` inspects a statement that is already running.\n- Without `ANALYZE`, `rows` and `filtered` are estimations derived from statistics, not real counts."
+  },
+  {
+    "id": "q03",
+    "slug": "explain-output-format",
+    "question": "What EXPLAIN output formats exist and how do I read them?",
+    "question_zh": "EXPLAIN 有哪些输出格式，分别怎么看？",
+    "bvid": "BV19V4y147ee",
+    "video_title": "【MySQL性能优化】45 EXPLAIN输出格式",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- **Traditional table**: compact, good for a quick scan of `type` / `key` / `rows` / `Extra`.\n- **JSON** (`FORMAT=JSON`): exposes `query_block`, `cost_info` (`query_cost`, `read_cost`, `eval_cost`), `used_columns`, `attached_condition`, `key_length`, `rows_examined_per_scan` - useful for cost investigation.\n- **TREE** (`FORMAT=TREE`, 8.0.16+): shows the actual plan tree including index condition pushdown, join order and sort nodes in reading order.\n- `EXPLAIN ANALYZE` (8.0.18+) uses TREE plus real `actual time`, `actual rows`, `loops`.\n- Pick the format by task: table for daily triage, JSON for cost details, TREE / ANALYZE for understanding complex joins and misestimates."
+  },
+  {
+    "id": "q04",
+    "slug": "explain-extra-field",
+    "question": "What do the values in the EXPLAIN Extra column mean?",
+    "question_zh": "EXPLAIN 的 Extra 列常见值是什么意思？",
+    "bvid": "BV1Z8411U7kM",
+    "video_title": "【MySQL性能优化】43 执行计划Extra字段",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- `Using index`: a **covering index** is used, no lookup back to the table.\n- `Using where`: rows are filtered after being read (row-by-row check).\n- `Using index condition`: **index condition pushdown** - part of the `WHERE` predicate is evaluated in the storage engine.\n- `Using filesort`: results are sorted outside the index - usually worth an index that matches `ORDER BY`.\n- `Using temporary`: a temporary table is built (often `GROUP BY` / `DISTINCT` / `UNION`), a common performance red flag.\n- `Using index for group-by`, `Using index for skip scan`, `Backward index scan`, `Using MRR`, `Using join buffer (hash join / Block Nested Loop)`.\n- `Select tables optimized away`, `Impossible WHERE`, `Zero limit`, `Distinct`: plan shortcuts.\n- `Using union` / `Using sort_union` / `Using intersect`: **index merge** plans."
+  },
+  {
+    "id": "q05",
+    "slug": "actual-execution-plan",
+    "question": "What is the actual execution plan and how do I get it?",
+    "question_zh": "什么是实际执行计划，如何获取？",
+    "bvid": "BV1N14y167ZM",
+    "video_title": "【MySQL性能优化】47 实际执行计划",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- `EXPLAIN` alone only shows the optimizer's estimate; the **actual execution plan** comes from executing the statement.\n- On MySQL 8.0.18+ run `EXPLAIN ANALYZE <query>`: it returns a TREE plan annotated with `actual time=...`, `actual rows=N`, `loops=N`.\n- Compare `rows` (estimate) with `actual rows` - large gaps mean stale or sampled statistics, correlation between columns, or a wrong cost assumption.\n- `EXPLAIN ANALYZE` really executes the query (DML included), so wrap writes in a transaction that you roll back.\n- On older versions use `optimizer_trace` (`SET optimizer_trace='enabled=on'`, `SELECT * FROM information_schema.optimizer_trace`) or `performance_schema` events_statements_history."
+  },
+  {
+    "id": "q06",
+    "slug": "full-table-scan",
+    "question": "Why does my query do a full table scan?",
+    "question_zh": "为什么我的查询会走全表扫描？",
+    "bvid": "BV1cx4y1Z7qB",
+    "video_title": "【MySQL性能优化】42 全表扫描",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- In `EXPLAIN`, a full table scan shows `type = ALL`, `key = NULL`.\n- Causes on the SQL side: a function or arithmetic on the column, implicit type conversion (string column compared to a number), leading wildcard `LIKE '%x'`, `OR` across different columns, `<>` / `NOT IN`, or violating the leftmost prefix of a composite index.\n- Causes on the data side: the predicate matches a large share of rows, the table is tiny, or the column has very low selectivity - then the optimizer may correctly prefer a sequential scan.\n- If many rows are genuinely needed, a scan can be the right plan; reduce the columns read (covering index) instead of forcing an index.\n- Verify with `EXPLAIN ANALYZE` whether the scan actually reads that many rows."
+  },
+  {
+    "id": "q07",
+    "slug": "index-range-lookup",
+    "question": "How does MySQL use an index for range lookups?",
+    "question_zh": "MySQL 如何利用索引做范围查找？",
+    "bvid": "BV1wk4y1N7Fo",
+    "video_title": "【MySQL性能优化】39 索引范围查找",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- Range access (`type = range`) covers `=`, `<>`, `>`, `>=`, `<`, `<=`, `IS NULL`, `BETWEEN`, `LIKE 'prefix%'` and `IN (...)` on indexed columns.\n- For a composite index, `key_len` shows how many key parts are actually used; once a range condition is hit, later key parts can no longer be used for filtering or sorting.\n- On a secondary index the engine first scans the index range, then does a **bookmark lookup** (回表) by primary key for every matching row - many matches turn into random IO.\n- `rows` is only an estimate; `filtered` shows how much of it survives the remaining predicates.\n- If the range is wide, a covering index or a full scan can be cheaper than the random lookups."
+  },
+  {
+    "id": "q08",
+    "slug": "index-merge",
+    "question": "What is index merge and when does it hurt performance?",
+    "question_zh": "什么是索引合并（index merge），什么时候会拖慢查询？",
+    "bvid": "BV1gz4y177jz",
+    "video_title": "【MySQL性能优化】40 索引合并",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- **Index merge** means the optimizer uses several indexes of one table in a single query and merges their row ids: `Using union`, `Using sort_union`, `Using intersect` in `Extra`.\n- `union` / `sort_union` typically appear for `OR` predicates on different indexed columns; `intersect` for `AND` predicates on separately indexed columns.\n- Each extra index scan plus the merge (and often a sort of row ids for `sort_union`) costs CPU and memory, so it can be slower than one well-chosen composite index.\n- It is often a hint that index design should change: build a composite index matching the predicates instead.\n- For diagnosis you can compare plans with `optimizer_switch='index_merge=off'` to see the alternative cost."
+  },
+  {
+    "id": "q09",
+    "slug": "avoid-select-star",
+    "question": "Why should I avoid SELECT *?",
+    "question_zh": "为什么不要用 SELECT * 查询数据？",
+    "bvid": "BV1Cx4y1X7Uh",
+    "video_title": "【MySQL性能优化】48 避免使用SELECT *",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- `SELECT *` reads every column: more pages, more network traffic, bigger temporary tables and sort buffers.\n- It prevents **covering index** plans: if the query only needs indexed columns, `Using index` is possible; `SELECT *` always forces a lookup to the clustered index.\n- Extra columns can also break index-only access for `ORDER BY` / `GROUP BY` and waste memory on large `TEXT` / `BLOB` / `JSON` columns.\n- Always list the columns you actually consume, and keep the list in sync with the result mapping."
+  },
+  {
+    "id": "q10",
+    "slug": "avoid-index-invalidation",
+    "question": "What makes an index unusable (index invalidation) and how do I avoid it?",
+    "question_zh": "哪些情况会导致索引失效，如何避免？",
+    "bvid": "BV18V411G7vQ",
+    "video_title": "【MySQL性能优化】50 避免索引失效",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- Wrapping the indexed column in a function or expression: `WHERE DATE(created_at) = ...`, `WHERE amount + 1 = ...`.\n- **Implicit type conversion**: a `VARCHAR` column compared with a number (or different charset / collation) converts the column and disables the index.\n- Leading wildcard `LIKE '%abc'`, `OR` across columns without a composite index, `<>` / `NOT IN` on large result sets.\n- Violating the leftmost prefix of a composite index, or using a range on an earlier column before equality columns.\n- Low selectivity, stale statistics, or a large offset `LIMIT` can make the optimizer skip the index on purpose.\n- Fix by rewriting predicates to be sargable, aligning data types and charsets, adding proper composite indexes, and refreshing statistics."
+  },
+  {
+    "id": "q11",
+    "slug": "index-invalidation-slow-query",
+    "question": "Case study: how do I optimize a slow query caused by index invalidation?",
+    "question_zh": "案例分析：索引失效导致的慢查询如何优化？",
+    "bvid": "BV1kgnFzMEe2",
+    "video_title": "SQL面试题：索引失效导致的慢查询优化",
+    "collection": "合集·SQL编程思想",
+    "answer_md": "- Start from the slow query log entry and reproduce with `EXPLAIN`: if `possible_keys` is not NULL but `key` is NULL or `type = ALL`, the index exists but cannot be used.\n- Inspect the predicates one by one for invalidation patterns: function on the column, implicit cast, leading wildcard, `OR`, wrong prefix order, charset mismatch.\n- Rewrite the predicate (move the function to the constant side, compare with the right literal type, replace `OR` with `UNION ALL` or a composite index).\n- If the index does not fit the predicate order, create a composite index with equality columns first, then range / sort columns.\n- Confirm with `EXPLAIN ANALYZE`: `type` drops to `ref` / `range`, `rows` and `actual rows` shrink, execution time improves."
+  },
+  {
+    "id": "q12",
+    "slug": "charset-mismatch-index-invalidation",
+    "question": "Why does a character set mismatch make an index unusable?",
+    "question_zh": "为什么字符集不一致会导致索引失效？",
+    "bvid": "BV1wW4y1S74g",
+    "video_title": "SQL案例分析：字符集不一致导致索引失效",
+    "collection": "合集·SQL编程思想",
+    "answer_md": "- When two columns (or a column and a literal) use different character sets or collations, MySQL has to convert one side - usually the indexed column - before comparing, so the index order no longer matches the predicate.\n- Typical symptoms: join between a `utf8` table and a `utf8mb4` table, or a connection / literal collation different from the column collation; `EXPLAIN` shows `type = ALL` while `possible_keys` is populated.\n- Fix: unify `CHARACTER SET` and `COLLATE` for the related tables and columns (`ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`), and keep the client connection charset consistent.\n- After the conversion, verify with `EXPLAIN` that the index is used again."
+  },
+  {
+    "id": "q13",
+    "slug": "string-column-index",
+    "question": "How should I create an index on a string (character type) column?",
+    "question_zh": "字符类型字段应该怎么创建索引？",
+    "bvid": "BV1US4y1n7dg",
+    "video_title": "SQL面试题：字符类型字段怎么创建索引？",
+    "collection": "合集·SQL编程思想",
+    "answer_md": "- Match the column type with how it is queried: numeric identifiers stored as `VARCHAR` must be compared with string literals, otherwise implicit conversion kills the index.\n- Pick `VARCHAR` over `CHAR` for variable-length values, choose the smallest sufficient length under `utf8mb4`, and keep collation consistent across tables.\n- For long strings (URL, email, remark) use a **prefix index** (`INDEX(col(16))`) or a generated / hash column instead of indexing the whole value.\n- Check cardinality before indexing: a low-selectivity column (status, gender) rarely benefits from a single-column index.\n- For `LIKE 'abc%'` the index works; leading wildcard `'%abc'` does not."
+  },
+  {
+    "id": "q14",
+    "slug": "optimize-pagination",
+    "question": "How do I optimize deep pagination queries with LIMIT?",
+    "question_zh": "如何优化分页查询（LIMIT 大偏移量）？",
+    "bvid": "BV1Zx4y1X7HN",
+    "video_title": "【MySQL性能优化】51 优化分页查询",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- `LIMIT 1000000, 10` makes MySQL read and discard one million rows before returning ten - the cost grows with the offset.\n- **Deferred join**: first select only the primary key with the `LIMIT` on a narrow covering index, then join back for the columns.\n- **Keyset / cursor pagination**: `WHERE id > :last_id ORDER BY id LIMIT 10` - constant cost per page and no discarded rows.\n- Make sure `ORDER BY` is satisfied by an index (`Using index` instead of `Using filesort`).\n- Avoid computing `SQL_CALC_FOUND_ROWS` / `COUNT(*)` for every deep page; cache counts or show a cursor-based "next page only" UI."
+  },
+  {
+    "id": "q15",
+    "slug": "optimize-count",
+    "question": "How do I optimize COUNT queries?",
+    "question_zh": "如何优化 COUNT 查询？",
+    "bvid": "BV1Xj411r7Ah",
+    "video_title": "【MySQL性能优化】52 优化COUNT查询",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- InnoDB has no cached row count, so `COUNT(*)` performs a full index scan; pick the **smallest secondary index** for it.\n- `COUNT(*)` and `COUNT(1)` behave the same; `COUNT(col)` skips `NULL` values and may require reading that column.\n- Add a covering composite index for `WHERE` predicates so the count is answered by an index-only scan.\n- Avoid `COUNT(DISTINCT column)` on large tables when possible; a distinct operation needs sorting or hashing.\n- For huge tables, approximate counts (`SHOW TABLE STATUS`, `EXPLAIN` rows estimate), a maintained counter table, or `LIMIT`-bounded counts are common substitutes."
+  },
+  {
+    "id": "q16",
+    "slug": "clause-execution-order",
+    "question": "Why does SQL clause execution order matter for writing efficient queries?",
+    "question_zh": "SQL 子句的执行顺序为什么影响查询写法？",
+    "bvid": "BV1o14y1B7Mc",
+    "video_title": "【MySQL性能优化】53 SQL子句执行顺序",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- Logical order: `FROM` / `JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` (aliases, window functions) -> `DISTINCT` -> `ORDER BY` -> `LIMIT`.\n- Because `WHERE` runs before `SELECT`, a column alias cannot be referenced in `WHERE`; `HAVING` filters after grouping, so row predicates belong in `WHERE`.\n- Window functions run after `WHERE` / `GROUP BY` and before `ORDER BY`, which is why they cannot filter rows directly.\n- Writing predicates that can be pushed down to the scan (`WHERE` on indexed columns) helps the engine use an index; filtering late (`HAVING`) forces the engine to read and group more rows."
+  },
+  {
+    "id": "q17",
+    "slug": "composite-index-leftmost-prefix",
+    "question": "What is the leftmost prefix rule of a composite index?",
+    "question_zh": "什么是索引的最左匹配原则？",
+    "bvid": "BV18g411Q7vy",
+    "video_title": "SQL面试题：什么是索引的最左匹配原则",
+    "collection": "合集·SQL编程思想",
+    "answer_md": "- For a composite index `(a, b, c)`, MySQL can use the index for `a`, `(a, b)` or `(a, b, c)`, but not for `b` alone or `(b, c)` - that is the leftmost prefix rule.\n- The index is ordered by `a` first, then `b` inside equal `a`, then `c`; skipping `a` breaks the ordered search.\n- Once a **range condition** is applied to a key part, later key parts can no longer be used for sorting (and only conditionally for filtering, via index condition pushdown).\n- Design order: equality columns first, then range / sort / grouping columns; 8.0's skip scan can help in some cases where the leading column has very few values, but it is not a replacement for correct ordering."
+  },
+  {
+    "id": "q18",
+    "slug": "covering-index",
+    "question": "What is a covering index and why is it useful?",
+    "question_zh": "什么是覆盖索引，为什么它很有用？",
+    "bvid": "BV1vV4y1U7iq",
+    "video_title": "【MySQL性能优化】21 覆盖索引",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- A query is covered when every column it needs (in `SELECT` / `WHERE` / `ORDER BY`) is available in the chosen index, so no lookup back to the clustered index (回表) is needed - shown as `Using index` in `Extra`.\n- A covering index is not a special index type; it is just a normal index (often composite) that happens to contain all needed columns.\n- Because secondary index entries store the primary key, a wide or random primary key enlarges every secondary index.\n- Trade-off: more or wider indexes speed up reads but slow down writes, so cover only the hottest queries."
+  },
+  {
+    "id": "q19",
+    "slug": "prefix-index",
+    "question": "When and how should I use a prefix index?",
+    "question_zh": "什么时候用前缀索引，怎么用？",
+    "bvid": "BV1sh411F7F2",
+    "video_title": "【MySQL性能优化】17 前缀索引",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- Use a prefix index (`INDEX(col(10))`) for long strings (`VARCHAR(255+)`, `TEXT`) to shrink the index while keeping decent selectivity.\n- Improve the length empirically: `SELECT COUNT(DISTINCT LEFT(col, n)) / COUNT(*)` for several `n` values until selectivity stops improving.\n- A prefix index cannot be used as a covering index and cannot satisfy `ORDER BY` / `GROUP BY` over the whole column.\n- It still helps for `=` and prefix `LIKE` lookups, then the engine rechecks the full value after the lookup."
+  },
+  {
+    "id": "q20",
+    "slug": "index-and-sort",
+    "question": "How does an index affect ORDER BY and filesort?",
+    "question_zh": "索引如何影响排序（ORDER BY 与 filesort）？",
+    "bvid": "BV1A14y1Q7YQ",
+    "video_title": "【MySQL性能优化】22 索引和排序",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- If the `ORDER BY` list matches an index order (same leftmost prefix, no mixed directions before 8.0 descending indexes), MySQL reads rows in index order and avoids `Using filesort`.\n- `WHERE a = ? ORDER BY b` can be satisfied by a composite index `(a, b)`; a range on `a` breaks the ordering for `b`.\n- A mismatch of sort direction, mixing columns from different tables, or sorting by a non-indexed / computed expression forces a filesort.\n- With `ORDER BY ... LIMIT n`, an index can stop reading after `n` rows - a big win for top-N queries."
+  },
+  {
+    "id": "q21",
+    "slug": "index-design-principles",
+    "question": "What are the principles of good index design?",
+    "question_zh": "索引设计原则有哪些？",
+    "bvid": "BV1iu411a7sJ",
+    "video_title": "【MySQL性能优化】25 索引设计原则",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- Design indexes for the actual workload (top queries from the slow log / `performance_schema`), not for every column.\n- Put high-selectivity equality columns first, then range / sort / group columns; prefer one composite index over several single-column ones.\n- Avoid redundant and duplicate indexes (e.g. `(a)` when `(a, b)` exists); each index costs write time and buffer pool space.\n- Don't index low-cardinality columns alone; keep indexes narrow; use a small, monotonic primary key (auto-increment) to keep secondary indexes compact.\n- Avoid indexing very long strings in full - use prefix or generated columns; review index usage stats (`sys.schema_unused_indexes`) periodically."
+  },
+  {
+    "id": "q22",
+    "slug": "optimizer-cost-based",
+    "question": "How does MySQL's cost-based optimizer choose an execution plan?",
+    "question_zh": "MySQL 基于成本的优化器是如何选择执行计划的？",
+    "bvid": "BV17V4y1y7P2",
+    "video_title": "【MySQL性能优化】31 基于成本的优化",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- The optimizer enumerates access paths per table and join orders, estimates a **cost** for each, and keeps the cheapest one.\n- Cost = IO cost (pages read; `io_block_read_cost` differs for HDD/SSD) + CPU cost (row evaluation, `cpu_tuple_cost`) + temporary-table / sort costs.\n- Estimates rely on statistics: table rows, index cardinality, `INFORMATION_SCHEMA.INNODB_INDEX_STATS`; InnoDB samples pages (`innodb_stats_persistent_sample_pages`), so statistics are approximate.\n- Index range scans include the random IO of looking up rows in the clustered index, which is why a scan can be chosen over an index when a large fraction of rows qualifies.\n- `ANALYZE TABLE` refreshes statistics and is the first thing to check when a good index is ignored."
+  },
+  {
+    "id": "q23",
+    "slug": "optimizer-limitations",
+    "question": "What are the limitations of the MySQL optimizer and how do I work around them?",
+    "question_zh": "优化器有哪些局限性，如何应对？",
+    "bvid": "BV1ih4y177mb",
+    "video_title": "【MySQL性能优化】35 优化器的局限性",
+    "collection": "合集·MySQL性能优化",
+    "answer_md": "- Cardinality estimates come from sampled statistics and assume independence between columns, so correlated predicates can be badly misestimated.\n- Range estimation, `LIMIT` (cost does not account for early stop), subquery materialization and derived-table merging are known weak spots.\n- When the estimate is wrong the optimizer may pick a full scan or the wrong join order.\n- Workarounds: refresh statistics / build histograms (8.0), rewrite the query, split it, add an index that matches the access path, use `optimizer` hints (`/*+ INDEX(...) */`), or set `optimizer_switch` options.\n- Always verify with `EXPLAIN ANALYZE` instead of trusting the estimates."
+  },
+  {
+    "id": "q24",
+    "slug": "why-bplus-tree-index",
+    "question": "Why does MySQL use B+ tree indexes instead of other data structures?",
+    "question_zh": "为什么 MySQL 索引使用 B+ 树？",
+    "bvid": "BV1F541197Dr",
+    "video_title": "SQL案例分析：数据库索引为什么是B+树？",
+    "collection": "合集·SQL编程思想",
+    "answer_md": "- InnoDB stores data in 16 KB pages; a B+ tree has a very high fan-out, so a table of millions of rows is only 3-4 levels deep - a lookup costs a handful of page reads.\n- All rows live in leaf pages and leaves are linked in order: **range scans and ordered output** come for free.\n- Every root-to-leaf path has the same length, so performance is stable; internal nodes only store keys, keeping them small.\n- Compared with a B-tree (data in internal nodes, smaller fan-out), hash index (no range or sorting), or binary/AVL tree (too many levels, poor page utilization), B+ tree fits disk-based storage best."
+  },
+  {
+    "id": "q25",
+    "slug": "optimization-case",
+    "question": "Walk through a SQL optimization case from symptom to fix.",
+    "question_zh": "SQL 优化案例：从定位到改写怎么做？",
+    "bvid": "BV19P411r7yb",
+    "video_title": "SQL面试题：一个优化案例",
+    "collection": "合集·SQL编程思想",
+    "answer_md": "- Step 1: identify the slow statement from the slow log / APM, confirm its frequency and total time.\n- Step 2: run `EXPLAIN` and `EXPLAIN ANALYZE`; note `type`, `key`, `rows` vs `actual rows`, and `Extra` (`Using filesort`, `Using temporary`, `Using where`).\n- Step 3: classify the bottleneck - missing / unusable index, too many columns (`SELECT *`), deep pagination, bad join order, or too many rows returned.\n- Step 4: apply the smallest change that fixes it: rewrite the predicate, add a matching composite / covering index, split the query, or add `LIMIT`.\n- Step 5: verify with `EXPLAIN ANALYZE` and compare latency; check for regression on writes and other queries."
+  }
+]
